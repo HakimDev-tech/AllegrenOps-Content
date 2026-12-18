@@ -1,11 +1,1 @@
-A printed allergen matrix is not useful if nobody keeps it current.
-
-New supplier? Changed ingredient? Updated recipe?
-
-Your records need a clear place to live and a process for review.
-
-AllergenOps helps food businesses organise ingredient and recipe records, maintain an allergen matrix, and keep an audit trail — in an offline-first workspace.
-
-Check the supplier data. Verify every recipe. Keep your records current.
-
-AllergenOps by HK Labs. Product details in the description.
+A printed allergen matrix can go out of date. New supplier. Changed ingredient. Updated recipe. AllergenOps helps organise ingredient and recipe records, an allergen matrix and audit history in an offline-first workspace. But the checks still matter: review supplier information and verify every recipe. AllergenOps by HK Labs. Product details in the description.
