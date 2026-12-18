@@ -28,7 +28,7 @@ export const Eyebrow: React.FC<{children:React.ReactNode;color?:string}> = ({chi
 
 export const Scene: React.FC<{tag:string;children:React.ReactNode}> = ({tag,children}) => {
   const f=useCurrentFrame();
-  return <AbsoluteFill style={{padding:"190px 78px 170px",justifyContent:"center",gap:28}}>
+  return <AbsoluteFill style={{display:"flex",flexDirection:"column",padding:"190px 78px 170px",justifyContent:"center",gap:24}}>
     <Header tag={tag}/>
     <div style={{position:"absolute",top:158,left:78,right:78,height:2,background:C.line}}>
       <div style={{height:2,width:interpolate(f,[0,18],[0,924],clamp),background:C.lime}}/>
@@ -42,12 +42,11 @@ export const Scene: React.FC<{tag:string;children:React.ReactNode}> = ({tag,chil
 
 export const IngredientFlow: React.FC<{compact?:boolean}> = ({compact=false}) => {
   const f=useCurrentFrame();
-  const items=["INGREDIENT","ALLERGEN RECORD","RECIPE","MATRIX"];
-  return <div style={{display:"flex",flexDirection:"column",gap:compact?12:18}}>
-    {items.map((item,i)=><div key={item} style={{display:"flex",alignItems:"center",gap:18,opacity:interpolate(f,[i*5,i*5+8],[.25,1],clamp),transform:`translateX(${interpolate(f,[i*5,i*5+8],[22,0],clamp)}px)`}}>
-      <div style={{width:48,height:48,border:"1px solid "+(i===3?C.lime:C.line),background:i===3?C.lime:C.surface,display:"grid",placeItems:"center",color:i===3?C.ink:C.text,fontFamily:C.mono,fontWeight:900}}>{String(i+1).padStart(2,"0")}</div>
-      <div style={{flex:1,padding:"20px 22px",border:"1px solid "+C.line,background:C.surface,fontSize:compact?22:27,fontWeight:800,letterSpacing:.4}}>{item}</div>
-      {i<3&&<div style={{position:"absolute",marginTop:82,marginLeft:22,width:2,height:16,background:C.lime,opacity:.7}}/>}
+  const items=["SUPPLIER EVIDENCE","INGREDIENT ASSERTIONS","VERSIONED RECIPE","14-CATEGORY MATRIX"];
+  return <div style={{display:"flex",flexDirection:"column",gap:compact?12:16}}>
+    {items.map((item,i)=><div key={item} style={{display:"flex",alignItems:"center",gap:16,opacity:interpolate(f,[i*5,i*5+8],[.25,1],clamp),transform:`translateX(${interpolate(f,[i*5,i*5+8],[22,0],clamp)}px)`}}>
+      <div style={{width:46,height:46,flexShrink:0,border:"1px solid "+(i===3?C.lime:C.line),background:i===3?C.lime:C.surface,display:"grid",placeItems:"center",color:i===3?C.ink:C.text,fontFamily:C.mono,fontWeight:900}}>{String(i+1).padStart(2,"0")}</div>
+      <div style={{flex:1,padding:compact?"17px 18px":"19px 20px",border:"1px solid "+C.line,background:C.surface,fontSize:compact?20:24,fontWeight:800,letterSpacing:.2}}>{item}</div>
     </div>)}
   </div>;
 };
