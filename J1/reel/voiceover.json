@@ -1,0 +1,14 @@
+{
+  "voice": "alba",
+  "fps": 30,
+  "pause_ms": 160,
+  "max_audio_seconds": 29,
+  "segments": [
+    {"key":"hook","text":"Supplier evidence, recipe changes and allergen decisions must stay connected."},
+    {"key":"evidence","text":"AllergenOps records supplier evidence and allergen assertions for each ingredient."},
+    {"key":"matrix","text":"Build recipes from specific ingredient revisions and review a 14-category England matrix."},
+    {"key":"review","text":"Ingredient changes can surface affected recipes for human review."},
+    {"key":"local","text":"Records stay in your browser. The app shell can load offline after first installation."},
+    {"key":"preview","text":"Technical preview only. Use synthetic data, not live business records."}
+  ]
+}
