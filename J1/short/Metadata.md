@@ -1,22 +1,25 @@
 # J1 Short — publication metadata
 
+**Publication status: HOLD.** This is preview content, not a paid-launch announcement. Product pages are noindex. The current build is not for live food-business records.
+
 ## Title
-Your Allergen Matrix Needs a Process, Not Just a Printout
+A Supplier Change. Which Recipes Need Review?
 
 ## Description
-A supplier changes. An ingredient changes. A recipe changes. Your allergen records need to be reviewed and kept current.
+Supplier specifications, ingredient assertions and recipe revisions need to remain connected and reviewable.
 
-AllergenOps helps organise ingredient and recipe records, an allergen matrix and audit history in an offline-first workspace.
+AllergenOps helps maintain ingredient records, an England 14-category recipe allergen matrix and human review of affected recipes. Cross-contact is managed separately by the operator.
 
-The business remains responsible for checking supplier information and verifying every recipe. AllergenOps is not a certification or compliance guarantee. Current documented regulatory scope: England.
+Technical preview only. Use synthetic data only; do not enter live business records. AllergenOps is not a certification, legal advice or a compliance guarantee. Paid distribution is not yet cleared.
 
-Product details: [INSERT VERIFIED PRODUCT URL]
+Product overview: https://allergenops-git-feat-14-954663-abdelhakimkoumad-5510s-projects.vercel.app/product/
 
 ## Hashtags
-#AllergenMatrix #FoodSafety #FoodBusiness #AllergenManagement #HKLabs #AllergenOps
+#AllergenManagement #FoodSafety #FoodBusiness #RecipeManagement #HKLabs #AllergenOps
 
 ## Cover
-A MATRIX IS NOT A PROCESS.
+SUPPLIER CHANGE.
+WHICH RECIPES NEED REVIEW?
 
 ## Pinned comment
-Keep supplier information and recipe records under review. AllergenOps helps organise the records; it does not verify the underlying data for you.
+The product preview is for synthetic data only. Supplier evidence and recipe information still require human checking; cross-contact is a separate operator-managed process.
