@@ -23,7 +23,7 @@
 4. Full production dependency licence and third-party notice audit.
 5. Approved EULA, licence scope, support, update and refund terms.
 6. Seller legal capacity, tax/accounting and foreign-currency review in Algeria.
-7. Marketplace seller eligibility, product-category approval and payout verification.
+7. Marketplace/product-category acceptance and payout verification. The owner's Whop seller account is already validated; do not repeat seller-account onboarding. The remaining check is whether the intended AllergenOps listing and Algerian payout route (including Payoneer, if supported for this account) are actually available.
 8. Confirmed distribution archive and reproducible delivery procedure.
 
 ## CTA rule
