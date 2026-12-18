@@ -58,7 +58,13 @@ def main() -> None:
     concat_file.write_text("".join(f"file '{p.as_posix()}'\n" for p in concat_items), encoding="utf-8")
     master = out / "voice.wav"
     run(["ffmpeg","-hide_banner","-y","-f","concat","-safe","0","-i",str(concat_file),"-af","loudnorm=I=-14:TP=-1:LRA=6:linear=false,aresample=48000","-ar","48000","-ac","1","-c:a","pcm_s16le",str(master)])
-    run(["ffmpeg","-hide_banner","-i",str(master),"-af","ebur128=peak=true","-f","null","-"])
+    measurement = subprocess.run(
+        ["ffmpeg","-hide_banner","-i",str(master),"-af","ebur128=peak=true","-f","null","-"],
+        cwd=ROOT, text=True, capture_output=True
+    )
+    if measurement.returncode:
+        raise SystemExit(measurement.stderr or "EBU R128 measurement failed")
+    (out / "voice-loudnorm.txt").write_text(measurement.stderr, encoding="utf-8")
     actual = duration(master)
     if actual > float(spec["max_audio_seconds"]):
         raise SystemExit(f"Audio is {actual:.2f}s; maximum is {spec['max_audio_seconds']}s. Shorten the copy; do not time-stretch.")
