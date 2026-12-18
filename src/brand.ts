@@ -1,0 +1,15 @@
+export const BRAND = {
+  bg: "#101612",
+  surface: "#19231c",
+  surface2: "#202d24",
+  line: "#344438",
+  text: "#f2f4ed",
+  muted: "#a9b5a7",
+  lime: "#c5e86c",
+  amber: "#f2bd62",
+  red: "#e87968",
+  green: "#82b78a",
+  ink: "#101612",
+  font: 'Inter, "Segoe UI", Arial, sans-serif',
+  mono: '"SFMono-Regular", Consolas, monospace',
+} as const;
