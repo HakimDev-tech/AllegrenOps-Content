@@ -1,4 +1,4 @@
-# J1 Short — A matrix is only as good as its records
+# J1 Short — A supplier change. Which recipes need review?
 
 **Format:** 1080×1920, 9:16, 30 fps, 25-second composition.  
 **Platforms:** YouTube Shorts and Instagram Reels.  
@@ -9,9 +9,11 @@
 pnpm audio:j1:short
 pnpm typecheck
 pnpm render:j1:short
+pnpm qa:j1
 ```
 
-Pocket TTS `alba`, narration only, no music or ambience. The generated voice must fit the composition naturally.
+## Audio / timing
+Pocket TTS `alba`; each narration segment is synthesized independently. The build measures actual segment durations with ffprobe, inserts 150 ms pauses, and regenerates `timing.generated.ts`. Remotion scene boundaries are driven by those measured offsets. Narration only; no music or ambience.
 
-## Accuracy
-The video explains the need for current records. It does not imply that AllergenOps automatically validates supplier data, verifies recipes, or guarantees compliance. The user/business remains responsible for checking and maintaining the information.
+## Accuracy / publication
+The video does not imply automatic supplier verification, automatic cross-contact assessment, or legal approval. Operators remain responsible for checking evidence and recipes. This is an evaluation-only technical preview: synthetic data only, not for live business records, and not cleared for paid distribution.
