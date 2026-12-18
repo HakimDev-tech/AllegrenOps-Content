@@ -9,3 +9,4 @@ public/**/audio/*.wav
 public/**/audio/concat.txt
 *.mp4
 .DS_Store
+J1/**/captions.generated.srt
