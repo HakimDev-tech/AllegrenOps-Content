@@ -1,21 +1,21 @@
 # J1 Reel — storyboard
 
-**Master:** 30 fps / 900 frames / 1080×1920. Voiceover must fit the 29-second audio gate. Timing below is an edit map, not a claim of measured TTS timing.
+**Master:** 30 fps / 900 frames / 1080×1920. The six scene boundaries are generated from ffprobe-measured TTS segment durations. The time ranges below are approximate editorial guidance; `timing.generated.ts` is authoritative after audio generation.
 
-| Time | Scene | Visual | Narration |
+| Segment key | Scene | Visual | Narration |
 |---|---|---|---|
-| 00:00–00:04 | Hook | “ALLERGEN INFORMATION, KEPT TRACEABLE.” Supplier evidence and recipe cards move into frame. | Supplier information... |
-| 00:04–00:10 | Evidence | Conceptual ingredient evidence record with explicit assertion markers. | AllergenOps gives each ingredient... |
-| 00:10–00:17 | Recipe matrix | Versioned recipe blocks resolve into a 14-category England matrix. | Build recipes from specific ingredient revisions... |
-| 00:17–00:22 | Change review | A changed ingredient highlights dependent recipes for human review. | Ingredient changes can surface... |
-| 00:22–00:27 | Local storage | Browser boundary / local database diagram; first-install requirement shown. | The workspace is stored... |
-| 00:27–00:30 | Boundary / CTA | “TECHNICAL PREVIEW / SYNTHETIC DATA ONLY / ENGLAND SCOPE”. | Final preview limitation. |
+| `hook` | Traceability hook | “ALLERGEN INFORMATION / KEPT TRACEABLE.” | Supplier evidence, recipe changes and allergen decisions must stay connected. |
+| `evidence` | Ingredient evidence | Conceptual source document, ingredient assertions and human verification. | AllergenOps records supplier evidence and allergen assertions for each ingredient. |
+| `matrix` | Recipe matrix | Versioned recipe blocks resolve into a 14-category England matrix. | Build recipes from specific ingredient revisions... |
+| `review` | Change impact | A changed ingredient highlights dependent recipes for human review. | Ingredient changes can surface affected recipes for human review. |
+| `local` | Local storage | Browser boundary / IndexedDB diagram; first-install requirement shown. | Records stay in your browser... |
+| `preview` | Preview limitation | “TECHNICAL PREVIEW / SYNTHETIC DATA ONLY / ENGLAND SCOPE”. | Technical preview only... |
 
 ## Retention and sound
 - First headline visible at frame 0.
-- Visual state changes every 2–3 seconds.
+- Scene transitions follow measured narration segments, with 160 ms pauses.
 - Narration only; no music or ambience.
-- Keep preview-only warning visible long enough to read.
+- Keep preview-only warning visible for the full final narration segment and the remaining end-card hold.
 - Captions must match the final generated audio exactly.
 
 ## Factual boundaries
