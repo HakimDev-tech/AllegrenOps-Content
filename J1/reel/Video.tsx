@@ -2,6 +2,17 @@ import React from "react";
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {Backdrop, Scene, Eyebrow, Title, IngredientFlow} from "../../src/components";
 import {BRAND as C} from "../../src/brand";
+import {SEGMENTS} from "./timing.generated";
+
+const timing=(key:string)=> {
+ const found=SEGMENTS.find((s)=>s.key===key);
+ if(!found) throw new Error("Missing generated narration segment: "+key);
+ return found;
+};
+const Shot:React.FC<{segment:string;children:React.ReactNode}>=({segment,children})=>{
+ const s=timing(segment);
+ return <Sequence from={s.startFrame} durationInFrames={s.durationFrames}>{children}</Sequence>;
+};
 
 const Hook:React.FC=()=> <Scene tag="THE RECORD GAP">
   <Eyebrow>ALLERGEN INFORMATION</Eyebrow>
@@ -30,6 +41,13 @@ const Review:React.FC=()=> <Scene tag="CHANGE IMPACT / HUMAN REVIEW">
   <div style={{marginTop:24,padding:"20px 22px",borderLeft:"5px solid "+C.lime,background:C.surface,fontSize:22,fontWeight:800}}>HUMAN REVIEW — NOT AUTOMATIC APPROVAL</div>
 </Scene>;
 
+const Local:React.FC=()=> <Scene tag="LOCAL-FIRST WORKSPACE">
+ <Eyebrow>YOUR BROWSER / YOUR WORKSPACE</Eyebrow>
+ <Title size={92}>LOCAL</Title><Title size={104} color={C.lime}>RECORDS.</Title>
+ <div style={{marginTop:32,padding:"26px 24px",background:C.surface,border:"1px solid "+C.line,fontSize:24,fontWeight:800}}>APP SHELL CAN LOAD OFFLINE AFTER FIRST ONLINE INSTALLATION</div>
+ <p style={{fontSize:20,color:C.muted,marginTop:22}}>Workspace data is stored in browser IndexedDB.</p>
+</Scene>;
+
 const End:React.FC=()=> <Scene tag="HK LABS / PRODUCT PREVIEW">
   <div style={{fontFamily:C.mono,fontSize:18,color:C.lime,letterSpacing:3}}>HK LABS PRESENTS</div>
   <Title size={108}>ALLERGEN</Title><Title size={112} color={C.lime}>OPS.</Title>
@@ -42,11 +60,12 @@ const End:React.FC=()=> <Scene tag="HK LABS / PRODUCT PREVIEW">
 export const J1Reel:React.FC=()=>{
  const f=useCurrentFrame();
  return <AbsoluteFill><Backdrop index={Math.floor(f/150)}/>
-  <Sequence from={0} durationInFrames={120}><Hook/></Sequence>
-  <Sequence from={120} durationInFrames={180}><Evidence/></Sequence>
-  <Sequence from={300} durationInFrames={210}><Workflow/></Sequence>
-  <Sequence from={510} durationInFrames={180}><Review/></Sequence>
-  <Sequence from={690} durationInFrames={210}><End/></Sequence>
+  <Shot segment="hook"><Hook/></Shot>
+  <Shot segment="evidence"><Evidence/></Shot>
+  <Shot segment="matrix"><Workflow/></Shot>
+  <Shot segment="review"><Review/></Shot>
+  <Shot segment="local"><Local/></Shot>
+  <Shot segment="preview"><End/></Shot>
   <Audio src={staticFile("J1/reel/voice.wav")}/>
  </AbsoluteFill>;
 };
