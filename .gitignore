@@ -3,6 +3,9 @@ out/
 .cache/
 .remotion/
 public/**/voice.wav
+public/**/voice-raw.wav
 public/**/voice-loudnorm.txt
+public/**/audio/*.wav
+public/**/audio/concat.txt
 *.mp4
 .DS_Store
