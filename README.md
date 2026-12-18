@@ -32,6 +32,7 @@ pnpm qa:j1
 Outputs:
 - Master narration: `public/J1/{reel,short}/voice.wav`
 - Measured narration segments: `public/J1/{reel,short}/audio/*.wav`
+- Frame-synchronized captions: `J1/{reel,short}/captions.generated.srt` (generated locally)
 - Frame-accurate timing manifests: `J1/{reel,short}/timing.generated.ts`
 - MP4 renders: `out/J1-reel.mp4`, `out/J1-short.mp4`
 
