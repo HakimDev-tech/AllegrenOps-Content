@@ -2,6 +2,17 @@ import React from "react";
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {Backdrop, Scene, Eyebrow, Title, IngredientFlow} from "../../src/components";
 import {BRAND as C} from "../../src/brand";
+import {SEGMENTS} from "./timing.generated";
+
+const timing=(key:string)=> {
+ const found=SEGMENTS.find((s)=>s.key===key);
+ if(!found) throw new Error("Missing generated narration segment: "+key);
+ return found;
+};
+const Shot:React.FC<{segment:string;children:React.ReactNode}>=({segment,children})=>{
+ const s=timing(segment);
+ return <Sequence from={s.startFrame} durationInFrames={s.durationFrames}>{children}</Sequence>;
+};
 
 const Hook:React.FC=()=> <Scene tag="A SUPPLIER CHANGE">
  <Eyebrow color={C.amber}>WHICH RECIPES NEED REVIEW?</Eyebrow>
@@ -25,6 +36,7 @@ const Human:React.FC=()=> <Scene tag="THE OPERATOR STAYS IN CONTROL">
  <Eyebrow color={C.amber}>NOT AUTOMATIC APPROVAL</Eyebrow>
  <Title size={88}>CHECK THE</Title><Title size={96}>EVIDENCE.</Title>
  <Title size={86} color={C.lime}>VERIFY THE</Title><Title size={96}>RECIPE.</Title>
+ <p style={{fontSize:20,color:C.muted,marginTop:18}}>Manage cross-contact separately.</p>
 </Scene>;
 
 const End:React.FC=()=> <Scene tag="HK LABS / ALLERGENOPS">
@@ -39,11 +51,11 @@ const End:React.FC=()=> <Scene tag="HK LABS / ALLERGENOPS">
 export const J1Short:React.FC=()=>{
  const f=useCurrentFrame();
  return <AbsoluteFill><Backdrop index={Math.floor(f/120)}/>
-  <Sequence from={0} durationInFrames={120}><Hook/></Sequence>
-  <Sequence from={120} durationInFrames={120}><Triggers/></Sequence>
-  <Sequence from={240} durationInFrames={210}><Records/></Sequence>
-  <Sequence from={450} durationInFrames={150}><Human/></Sequence>
-  <Sequence from={600} durationInFrames={150}><End/></Sequence>
+  <Shot segment="hook"><Hook/></Shot>
+  <Shot segment="records"><Triggers/></Shot>
+  <Shot segment="matrix"><Records/></Shot>
+  <Shot segment="operator"><Human/></Shot>
+  <Shot segment="preview"><End/></Shot>
   <Audio src={staticFile("J1/short/voice.wav")}/>
  </AbsoluteFill>;
 };
