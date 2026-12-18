@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Build segmented Pocket TTS narration and frame-accurate Remotion timing."""
+"""Build segmented Pocket TTS narration, measured Remotion timing and SRT captions."""
 from __future__ import annotations
-import json, math, pathlib, shutil, subprocess, sys
+import json
+import math
+import pathlib
+import shutil
+import subprocess
+import sys
+import textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -12,11 +18,22 @@ def run(args: list[str]) -> str:
     return p.stdout.strip()
 
 def duration(path: pathlib.Path) -> float:
-    return float(run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(path)]))
+    return float(run([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(path)
+    ]))
+
+def srt_time(seconds: float) -> str:
+    millis = round(seconds * 1000)
+    hours, millis = divmod(millis, 3_600_000)
+    minutes, millis = divmod(millis, 60_000)
+    secs, millis = divmod(millis, 1000)
+    return f"{hours:02}:{minutes:02}:{secs:02},{millis:03}"
 
 def main() -> None:
-    if len(sys.argv) != 2 or sys.argv[1] not in ("J1/reel","J1/short"):
+    if len(sys.argv) != 2 or sys.argv[1] not in ("J1/reel", "J1/short"):
         raise SystemExit("Usage: python scripts/build_segment_audio.py J1/reel|J1/short")
+
     fmt = sys.argv[1]
     spec_path = ROOT / fmt / "voiceover.json"
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
@@ -26,64 +43,120 @@ def main() -> None:
     out = ROOT / "public" / fmt
     audio_dir = out / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
-    for tool in ("uvx","ffmpeg","ffprobe"):
+
+    for tool in ("uvx", "ffmpeg", "ffprobe"):
         if not shutil.which(tool):
             raise SystemExit(f"Missing dependency: {tool}")
+
     segments = spec["segments"]
     if not segments:
         raise SystemExit("No voiceover segments found")
+
     (ROOT / fmt / "voiceover.txt").write_text(
-        " ".join(s["text"].strip() for s in segments) + "\n", encoding="utf-8"
+        " ".join(s["text"].strip() for s in segments) + "\n",
+        encoding="utf-8"
     )
+
     concat_items: list[pathlib.Path] = []
-    measured: list[tuple[str,int]] = []
+    measured: list[tuple[str, int]] = []
     pause_frames = math.ceil(pause_ms * fps / 1000)
     pause_file = audio_dir / "pause.wav"
-    run(["ffmpeg","-hide_banner","-y","-f","lavfi","-i","anullsrc=r=48000:cl=mono","-t",f"{pause_ms/1000:.3f}","-c:a","pcm_s16le",str(pause_file)])
-    total_frames = 0
+
+    run([
+        "ffmpeg", "-hide_banner", "-y", "-f", "lavfi", "-i",
+        "anullsrc=r=48000:cl=mono", "-t", f"{pause_ms/1000:.3f}",
+        "-c:a", "pcm_s16le", str(pause_file)
+    ])
+
     for index, item in enumerate(segments):
         key = item["key"]
         raw = audio_dir / f"{key}-raw.wav"
         wav = audio_dir / f"{key}.wav"
-        run(["uvx","--python","3.14","pocket-tts","generate","--text",item["text"],"--voice",voice,"--quantize","--output-path",str(raw)])
-        run(["ffmpeg","-hide_banner","-y","-i",str(raw),"-ar","48000","-ac","1","-c:a","pcm_s16le",str(wav)])
+
+        run([
+            "uvx", "--python", "3.14", "pocket-tts", "generate",
+            "--text", item["text"], "--voice", voice, "--quantize",
+            "--output-path", str(raw)
+        ])
+        run([
+            "ffmpeg", "-hide_banner", "-y", "-i", str(raw),
+            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(wav)
+        ])
+
         frames = math.ceil(duration(wav) * fps)
-        measured.append((key,frames))
+        measured.append((key, frames))
         concat_items.append(wav)
-        total_frames += frames
-        if index < len(segments)-1:
+        if index < len(segments) - 1:
             concat_items.append(pause_file)
-            total_frames += pause_frames
+
     concat_file = audio_dir / "concat.txt"
-    concat_file.write_text("".join(f"file '{p.as_posix()}'\n" for p in concat_items), encoding="utf-8")
+    concat_file.write_text(
+        "".join(f"file '{p.as_posix()}'\n" for p in concat_items),
+        encoding="utf-8"
+    )
+
     master = out / "voice.wav"
-    run(["ffmpeg","-hide_banner","-y","-f","concat","-safe","0","-i",str(concat_file),"-af","loudnorm=I=-14:TP=-1:LRA=6:linear=false,aresample=48000","-ar","48000","-ac","1","-c:a","pcm_s16le",str(master)])
+    run([
+        "ffmpeg", "-hide_banner", "-y", "-f", "concat", "-safe", "0",
+        "-i", str(concat_file),
+        "-af", "loudnorm=I=-14:TP=-1:LRA=6:linear=false,aresample=48000",
+        "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(master)
+    ])
+
     measurement = subprocess.run(
-        ["ffmpeg","-hide_banner","-i",str(master),"-af","ebur128=peak=true","-f","null","-"],
+        ["ffmpeg", "-hide_banner", "-i", str(master), "-af",
+         "ebur128=peak=true", "-f", "null", "-"],
         cwd=ROOT, text=True, capture_output=True
     )
     if measurement.returncode:
         raise SystemExit(measurement.stderr or "EBU R128 measurement failed")
-    (out / "voice-loudnorm.txt").write_text(measurement.stderr, encoding="utf-8")
+    (out / "voice-loudnorm.txt").write_text(
+        measurement.stderr, encoding="utf-8"
+    )
+
     actual = duration(master)
     if actual > float(spec["max_audio_seconds"]):
-        raise SystemExit(f"Audio is {actual:.2f}s; maximum is {spec['max_audio_seconds']}s. Shorten the copy; do not time-stretch.")
+        raise SystemExit(
+            f"Audio is {actual:.2f}s; maximum is {spec['max_audio_seconds']}s. "
+            "Shorten the copy; do not time-stretch."
+        )
+
     start = 0
     rows = []
-    for index,(key,frames) in enumerate(measured):
-        span = frames + (pause_frames if index < len(measured)-1 else 0)
-        rows.append(f'  {{key:"{key}",startFrame:{start},durationFrames:{span}}}')
+    captions = []
+    for index, (key, frames) in enumerate(measured):
+        span = frames + (pause_frames if index < len(measured) - 1 else 0)
+        rows.append(
+            f'  {{key:"{key}",startFrame:{start},durationFrames:{span}}}'
+        )
+        spoken_start = start / fps
+        spoken_end = (start + frames) / fps
+        caption = textwrap.fill(
+            segments[index]["text"].strip(), width=38, break_long_words=False
+        )
+        captions.append(
+            f"{index + 1}\n{srt_time(spoken_start)} --> "
+            f"{srt_time(spoken_end)}\n{caption}\n"
+        )
         start += span
+
+    (ROOT / fmt / "captions.generated.srt").write_text(
+        "\n".join(captions), encoding="utf-8"
+    )
+
     timing = ROOT / fmt / "timing.generated.ts"
     timing.write_text(
         "/* Generated by scripts/build_segment_audio.py. Do not edit manually. */\n"
         f"export const FPS = {fps};\n"
         "export const SEGMENTS = [\n" + ",\n".join(rows) +
         "\n] as const;\n"
-        f"export const AUDIO_DURATION_FRAMES = {math.ceil(actual*fps)};\n",
+        f"export const AUDIO_DURATION_FRAMES = {math.ceil(actual * fps)};\n",
         encoding="utf-8"
     )
-    print(f"Built {master} ({actual:.2f}s), {len(measured)} measured segments, timing: {timing}")
+    print(
+        f"Built {master} ({actual:.2f}s), {len(measured)} measured segments, "
+        f"SRT captions and Remotion timing."
+    )
 
 if __name__ == "__main__":
     main()
