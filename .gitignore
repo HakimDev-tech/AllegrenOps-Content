@@ -1,0 +1,8 @@
+node_modules/
+out/
+.cache/
+.remotion/
+public/**/voice.wav
+public/**/voice-loudnorm.txt
+*.mp4
+.DS_Store
