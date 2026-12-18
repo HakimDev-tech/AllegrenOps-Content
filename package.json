@@ -1,0 +1,25 @@
+{
+  "name": "allergenops-content-production",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "audio:j1:reel": "bash scripts/build_audio.sh J1/reel",
+    "audio:j1:short": "bash scripts/build_audio.sh J1/short",
+    "render:j1:reel": "bash scripts/render.sh J1-Reel out/J1-reel.mp4",
+    "render:j1:short": "bash scripts/render.sh J1-Short out/J1-short.mp4",
+    "qa:j1": "bash scripts/qa.sh J1"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.7.0"
+  }
+}
