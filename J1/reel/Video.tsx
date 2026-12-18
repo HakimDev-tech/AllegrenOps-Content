@@ -1,50 +1,51 @@
 import React from "react";
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate} from "remotion";
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {Backdrop, Scene, Eyebrow, Title, IngredientFlow} from "../../src/components";
 import {BRAND as C} from "../../src/brand";
 
 const Hook:React.FC=()=> <Scene tag="THE RECORD GAP">
-  <Eyebrow>WHEN A RECIPE CHANGES</Eyebrow>
-  <Title size={108}>DID THE</Title><Title size={116} color={C.lime} delay={5}>RECORD?</Title>
-  <div style={{marginTop:38,height:8,background:C.line,width:"100%"}}><div style={{height:8,width:"72%",background:C.amber}}/></div>
-  <div style={{fontSize:24,color:C.muted,marginTop:16}}>INGREDIENTS · RECIPES · ALLERGEN INFORMATION</div>
+  <Eyebrow>ALLERGEN INFORMATION</Eyebrow>
+  <Title size={104}>KEPT</Title><Title size={116} color={C.lime}>TRACEABLE.</Title>
+  <div style={{marginTop:38,fontSize:25,color:C.muted}}>SUPPLIER EVIDENCE · INGREDIENTS · RECIPES</div>
 </Scene>;
 
-const Drift:React.FC=()=> <Scene tag="THE OPERATIONAL PROBLEM">
-  <Eyebrow color={C.amber}>THREE RECORDS. ONE CHANGE.</Eyebrow>
-  <div style={{display:"flex",flexDirection:"column",gap:20,marginTop:24}}>
-    {["SUPPLIER INFORMATION","INGREDIENT LIST","RECIPE RECORD"].map((s,i)=><div key={s} style={{padding:"26px 24px",border:"1px solid "+C.line,background:C.surface,display:"flex",justifyContent:"space-between",fontSize:25,fontWeight:800,transform:`translateX(${i%2?20:-12}px)`}}><span>{s}</span><span style={{color:i===1?C.red:C.amber}}>REVIEW</span></div>)}
+const Evidence:React.FC=()=> <Scene tag="INGREDIENT EVIDENCE">
+  <Eyebrow color={C.amber}>START WITH THE SOURCE</Eyebrow>
+  <Title size={92}>SUPPLIER</Title><Title size={104} color={C.lime}>EVIDENCE.</Title>
+  <div style={{display:"flex",flexDirection:"column",gap:16,marginTop:28}}>
+    {["SOURCE DOCUMENT","INGREDIENT ASSERTIONS","HUMAN VERIFICATION"].map((s,i)=><div key={s} style={{padding:"22px 24px",border:"1px solid "+C.line,background:C.surface,fontSize:25,fontWeight:800,display:"flex",justifyContent:"space-between"}}><span>{s}</span><span style={{color:i===2?C.lime:C.amber}}>0{i+1}</span></div>)}
   </div>
-  <div style={{fontSize:27,fontWeight:750,marginTop:30}}>When one changes, the others may need review.</div>
 </Scene>;
 
-const Workflow:React.FC=()=> <Scene tag="A PLACE FOR THE RECORDS">
-  <Eyebrow>ALLERGENOPS WORKSPACE</Eyebrow>
-  <Title size={82}>KEEP THE</Title><Title size={94} color={C.lime}>PICTURE</Title><Title size={94}>TOGETHER.</Title>
-  <div style={{marginTop:28}}><IngredientFlow/></div>
+const Workflow:React.FC=()=> <Scene tag="VERSIONED RECIPE RECORDS">
+  <Eyebrow>ENGLAND REFERENCE PROFILE</Eyebrow>
+  <Title size={82}>14-CATEGORY</Title><Title size={92} color={C.lime}>MATRIX.</Title>
+  <div style={{marginTop:26}}><IngredientFlow/></div>
 </Scene>;
 
-const Responsibility:React.FC=()=> <Scene tag="HUMAN REVIEW MATTERS">
-  <Eyebrow color={C.amber}>ORGANISE THE RECORDS</Eyebrow>
-  <Title size={92}>CHECK.</Title><Title size={92}>VERIFY.</Title><Title size={92} color={C.lime}>UPDATE.</Title>
-  <p style={{fontSize:26,lineHeight:1.35,color:C.muted,marginTop:24}}>Use current supplier information and verify each recipe. The business remains responsible for its records.</p>
+const Review:React.FC=()=> <Scene tag="CHANGE IMPACT / HUMAN REVIEW">
+  <Eyebrow color={C.amber}>WHEN AN INGREDIENT CHANGES</Eyebrow>
+  <Title size={88}>SURFACE</Title><Title size={100} color={C.lime}>THE RECIPES.</Title>
+  <p style={{fontSize:27,lineHeight:1.35,color:C.muted,marginTop:28}}>Affected recipe revisions can be brought forward for an operator to review.</p>
+  <div style={{marginTop:24,padding:"20px 22px",borderLeft:"5px solid "+C.lime,background:C.surface,fontSize:22,fontWeight:800}}>HUMAN REVIEW — NOT AUTOMATIC APPROVAL</div>
 </Scene>;
 
-const End:React.FC=()=> <Scene tag="HK LABS / PRODUCT 02">
+const End:React.FC=()=> <Scene tag="HK LABS / PRODUCT PREVIEW">
   <div style={{fontFamily:C.mono,fontSize:18,color:C.lime,letterSpacing:3}}>HK LABS PRESENTS</div>
-  <Title size={112}>ALLERGEN</Title><Title size={112} color={C.lime}>OPS.</Title>
-  <div style={{fontSize:27,fontWeight:800,marginTop:26}}>OFFLINE-FIRST ALLERGEN RECORDS</div>
-  <div style={{fontSize:20,color:C.muted,marginTop:18}}>CURRENT DOCUMENTED REGULATORY SCOPE: ENGLAND</div>
-  <div style={{marginTop:42,padding:"20px 24px",background:C.lime,color:C.ink,fontWeight:900,fontSize:25,alignSelf:"flex-start"}}>EXPLORE THE PRODUCT ↗</div>
+  <Title size={108}>ALLERGEN</Title><Title size={112} color={C.lime}>OPS.</Title>
+  <div style={{fontSize:26,fontWeight:800,marginTop:24}}>LOCAL-FIRST RECORD KEEPING</div>
+  <div style={{fontSize:19,color:C.amber,marginTop:16,fontWeight:900}}>TECHNICAL PREVIEW · SYNTHETIC DATA ONLY</div>
+  <div style={{fontSize:18,color:C.muted,marginTop:12}}>ENGLAND REFERENCE PROFILE · 14 CATEGORIES</div>
+  <div style={{marginTop:32,padding:"18px 22px",background:C.lime,color:C.ink,fontWeight:900,fontSize:23,alignSelf:"flex-start"}}>VIEW PRODUCT OVERVIEW ↗</div>
 </Scene>;
 
 export const J1Reel:React.FC=()=>{
  const f=useCurrentFrame();
  return <AbsoluteFill><Backdrop index={Math.floor(f/150)}/>
   <Sequence from={0} durationInFrames={120}><Hook/></Sequence>
-  <Sequence from={120} durationInFrames={180}><Drift/></Sequence>
+  <Sequence from={120} durationInFrames={180}><Evidence/></Sequence>
   <Sequence from={300} durationInFrames={210}><Workflow/></Sequence>
-  <Sequence from={510} durationInFrames={180}><Responsibility/></Sequence>
+  <Sequence from={510} durationInFrames={180}><Review/></Sequence>
   <Sequence from={690} durationInFrames={210}><End/></Sequence>
   <Audio src={staticFile("J1/reel/voice.wav")}/>
  </AbsoluteFill>;
