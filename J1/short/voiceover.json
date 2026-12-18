@@ -1,0 +1,13 @@
+{
+  "voice": "alba",
+  "fps": 30,
+  "pause_ms": 150,
+  "max_audio_seconds": 24,
+  "segments": [
+    {"key":"hook","text":"A supplier specification changes. Which recipes need review?"},
+    {"key":"records","text":"AllergenOps records supplier evidence, ingredient assertions and recipe revisions."},
+    {"key":"matrix","text":"Its 14-category England matrix helps make ingredient changes reviewable."},
+    {"key":"operator","text":"Operators still verify evidence and recipes, and manage cross-contact separately."},
+    {"key":"preview","text":"Technical preview only. Not a certificate or compliance guarantee. Use synthetic data only."}
+  ]
+}
